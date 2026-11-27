@@ -33,6 +33,9 @@ position: 5
 image: /assets/images/portfolio/unground/main.jpg
 ---
 
+**Ausstellung in Aalen:** [Schimmer, Schein und Dunkelheit](https://www.aalen.de/schimmer-schein-und-dunkelheit-zeitgenoessische-lichtkunst-im-kunstverein-aalen.258902.htm), Kunstverein Aalen, 27.11.2026–07.02.2027. In der Aalen-Fassung sind vier Projektoren im Raum installiert.
+
+
 ## Idee
 
 **UNGROUND** ist eine kinetisch-typografische Lichtinstallation, die von den Buchstaben des deutschen Wortes **ORDNUNG** ausgeht. Diese Buchstaben fügen sich jedoch nie zu einem stabilen Ganzen, sondern bleiben in permanenter Rotation und deuten nur für kurze Momente Teilwörter wie *GROUND* oder *RUN* an, ohne sich jemals vollständig zu setzen. Die Arbeit spiegelt damit unsere kollektive Form des Nachrichtenkonsums: Schlagzeilen immer wieder zu aktualisieren, in der Hoffnung auf etwas Verlässliches, und stattdessen nur weitere Fragmentierung vorzufinden.

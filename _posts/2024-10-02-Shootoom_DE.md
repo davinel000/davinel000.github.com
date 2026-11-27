@@ -23,6 +23,9 @@ position: 2
 image: /assets/images/portfolio/sutum/carousel/1.jpg
 ---
 
+**Ausstellung in Aalen:** [Schimmer, Schein und Dunkelheit](https://www.aalen.de/schimmer-schein-und-dunkelheit-zeitgenoessische-lichtkunst-im-kunstverein-aalen.258902.htm), Kunstverein Aalen, 27.11.2026–07.02.2027.
+
+
 [ENGLISH VERSION](https://www.slavaromanov.art/2024/shootoom)
 
 ## Idee

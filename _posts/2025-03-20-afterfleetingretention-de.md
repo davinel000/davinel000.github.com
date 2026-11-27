@@ -35,6 +35,11 @@ position: 3
 image: /assets/images/portfolio/after/main.jpg
 ---
 
+**Ausstellung in Aalen:** [Schimmer, Schein und Dunkelheit](https://www.aalen.de/schimmer-schein-und-dunkelheit-zeitgenoessische-lichtkunst-im-kunstverein-aalen.258902.htm), Kunstverein Aalen, 27.11.2026–07.02.2027.
+
+*Hinweis: intensive Lichtblitze und Dunkelheit.*
+
+
 ## Idee
 
 **after (fleeting retention)** ist eine immersive audiovisuelle Installation, die die fragile und flüchtige Natur von Erinnerung anhand von Nachbildern untersucht. In einem abgedunkelten Raum werden fotografische Archivnegative aus den 1950er Jahren bis in die 2000er Jahre durch intensive LED-Blitze eines modifizierten Kodak-Carousel-Projektors für kurze Momente sichtbar gemacht und mit generativen Klängen synchronisiert. Diese visuellen Eindrücke bleiben für einen Augenblick auf der Netzhaut bestehen und verblassen dann unweigerlich wieder. Gerade dadurch wird die Zerbrechlichkeit von Wahrnehmung und Erinnerung spürbar.

@@ -1,0 +1,49 @@
+{% assign german = false %}{% if page.lang == 'de' %}{% assign german = true %}{% endif %}
+<style>
+.a-intro{max-width:1080px;margin:auto;padding:2.5rem 1.35rem 3rem;color:inherit}
+.a-intro .a-langs{display:flex;justify-content:flex-end;gap:1rem;margin-bottom:1.5rem;font-size:.9rem;letter-spacing:.08em}
+.a-intro .a-langs a[aria-current="page"]{font-weight:700;border-bottom:2px solid currentColor}
+.a-intro h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.1;margin:0 0 .5rem;letter-spacing:0}
+.a-intro h2{font-size:1.65rem;line-height:1.2;margin:0 0 1rem;letter-spacing:0}
+.a-intro h3{font-size:1.25rem;letter-spacing:0;margin:0 0 .35rem;line-height:1.3}
+.a-intro p{margin:0 0 .85rem;line-height:1.6;letter-spacing:0}
+.a-intro .a-kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.78;margin-bottom:.6rem}
+.a-intro .a-role{font-size:1.05rem;opacity:.9;margin-bottom:1.6rem}
+.a-intro .a-event{padding:1.2rem 1.3rem;border:1px solid rgba(255,255,255,.26);margin:0 0 2rem;background:rgba(255,255,255,.045)}
+.a-intro .a-event strong{display:block;font-size:1.25rem;margin-bottom:.35rem}
+.a-intro section{margin:0 0 2.4rem}
+.a-intro .a-work{display:grid;grid-template-columns:minmax(0, 39%) minmax(0,1fr);gap:1.15rem;align-items:start;padding:1.1rem 0;border-top:1px solid rgba(255,255,255,.2)}
+.a-intro .a-work img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.a-intro .a-type{font-size:.82rem;opacity:.78}
+.a-intro .a-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.a-intro .a-more a{display:block;border:0}
+.a-intro .a-more img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;margin-bottom:.6rem}
+.a-intro .a-contact{display:flex;gap:.8rem 1.2rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+.a-intro .a-contact a{white-space:nowrap}
+@media(max-width:480px){.a-intro{padding:1.6rem 1rem 2rem}.a-intro .a-work{grid-template-columns:1fr;gap:.7rem}.a-intro .a-work img{aspect-ratio:16/10}.a-intro .a-more{gap:.7rem}}
+</style>
+<main class="a-intro" lang="{{ page.lang }}">
+<nav class="a-langs" aria-label="{% if german %}Sprache{% else %}Language{% endif %}">
+<a href="/a/" hreflang="de"{% if german %} aria-current="page"{% endif %}>DE</a>
+<a href="/a/en/" hreflang="en"{% unless german %} aria-current="page"{% endunless %}>EN</a>
+</nav>
+<h1>Slava Romanov</h1>
+<p class="a-role">{% if german %}Medienkünstler · Licht, Klang und interaktive Installationen{% else %}Media artist · Light, sound and interactive installations{% endif %}</p>
+<div class="a-event"><p class="a-kicker">{% if german %}Ausstellung{% else %}Exhibition{% endif %}</p><strong>Schimmer, Schein und Dunkelheit</strong><p>Kunstverein Aalen<br>{% if german %}27.11.2026 – 07.02.2027{% else %}27 November 2026 – 7 February 2027{% endif %}</p><a href="https://www.aalen.de/schimmer-schein-und-dunkelheit-zeitgenoessische-lichtkunst-im-kunstverein-aalen.258902.htm">{% if german %}Informationen zur Ausstellung{% else %}Exhibition information{% endif %} →</a></div>
+<section><h2>{% if german %}Über mich{% else %}About me{% endif %}</h2>{% for paragraph in page.bio %}<p>{{ paragraph | escape }}</p>{% endfor %}</section>
+<section><h2>{% if german %}Arbeiten in Aalen{% else %}Works in Aalen{% endif %}</h2>
+{% for work in page.works %}
+<article class="a-work"><a href="{{ work.url | relative_url }}"><img src="{{ work.image | relative_url }}" alt="{{ work.title | escape }}" loading="lazy"></a><div><h3><a href="{{ work.url | relative_url }}">{{ work.title | escape }}</a> <small>{{ work.year }}</small></h3><p class="a-type">{{ work.type | escape }}</p><p>{{ work.summary | escape }}</p><a href="{{ work.url | relative_url }}">{% if german %}Mehr zur Arbeit{% else %}About the work{% endif %} →</a>{% if work.title contains 'after:' %}<p class="a-type">{% if german %}Hinweis: intensive Lichtblitze und Dunkelheit.{% else %}Note: intense flashes of light and darkness.{% endif %}</p>{% endif %}</div></article>
+{% endfor %}
+</section>
+<section><h2>{% if german %}Weitere Arbeiten{% else %}Selected other works{% endif %}</h2>
+<div class="a-more">
+<a href="/2026/in-the-digital-shadow"><img src="/assets/images/networking-a/portfolio/in_the_digital_shadow/selected/01-installation-view-jimi-liu.webp" alt="in the digital shadow" loading="lazy"><strong>in the digital shadow</strong></a>
+<a href="/2025/umbra"><img src="/assets/images/networking-a/portfolio/umbra/carousel/1.webp" alt="UMBRA" loading="lazy"><strong>UMBRA</strong></a>
+</div></section>
+<section><h2>{% if german %}Zusammenarbeit{% else %}Collaboration{% endif %}</h2>
+<p>{% if german %}Neben meiner künstlerischen Praxis entwickle ich als freiberuflicher Creative Technologist interaktive Medien, Echtzeit-Visualisierungen, Projektionssysteme und audiovisuelle Installationen für Studios, Kulturinstitutionen und Auftraggeber. Ich bin offen für Auftragsarbeiten, künstlerische Kooperationen und eine langfristige Zusammenarbeit im Bereich Creative Technology und Multimedia.{% else %}Alongside my artistic practice, I work as a freelance creative technologist, developing interactive media, real-time visuals, projection systems and audiovisual installations for studios, cultural institutions and clients. I am open to commissions, artistic collaborations and long-term roles in creative technology and multimedia.{% endif %}</p>
+<div class="a-more"><a href="/a/pro/"><img src="/assets/images/networking-a/portfolio/i_see_time/overview/0J0A1769.webp" alt="I See Time" loading="lazy"><strong>I See Time</strong><p class="a-type">{% if german %}Professionelle Medienentwicklung{% else %}Professional media development{% endif %}</p></a></div>
+<p><a href="/a/pro/">{% if german %}Professionelles Portfolio und technische Kompetenzen{% else %}Professional portfolio and technical skills{% endif %} →</a></p>
+<div class="a-contact"><a class="button special" href="mailto:node@slavaromanov.art">{% if german %}Kontakt{% else %}Contact{% endif %}</a><a href="https://www.instagram.com/davinel000/">Instagram</a><a href="https://www.linkedin.com/in/slavaromanov/">LinkedIn</a><a href="https://github.com/davinel000">GitHub</a><a href="/slava-romanov.vcf">vCard</a></div>
+</section></main>
