@@ -60,11 +60,12 @@ dialog input[type=checkbox]{width:20px;height:20px;accent-color:#9cdfcf}
 @media(max-width:345px){#hide{display:none}}
 #detection{position:absolute;left:50%;top:max(20px,env(safe-area-inset-top));transform:translateX(-50%);white-space:nowrap;pointer-events:none;background:#071528cc;padding:8px 14px;border:1px solid var(--edge);border-radius:26px;font-size:.84rem;font-variant-numeric:tabular-nums;color:#cff7ec}
 @media(max-width:850px){#detection{top:calc(100px + env(safe-area-inset-top))}}
+.rb-go{display:inline-block;pointer-events:auto;font:14px/1.4 Arial,sans-serif;letter-spacing:.025em;color:#cae7ed;text-decoration:underline;text-decoration-color:#739daa;text-underline-offset:4px;padding:8px 0;margin-left:3px}.rb-go:hover,.rb-go:focus-visible{color:white}@media(max-height:500px){.rb-go{padding:3px 0;font-size:12px}}@media(max-width:850px){#detection{top:calc(138px + env(safe-area-inset-top))}}
 </style></head>
 <body class="walking">
 <canvas id="scene" aria-label="Five moving eyes on suspended LED frames in a winter grove. Drag to look, use WASD to walk."></canvas>
 <div class="veil"></div>
-<header class="chrome"><div><h1>Rhomb</h1><p class="by">Slava Romanov</p></div><div class="actions">
+<header class="chrome"><div><h1>Rhomb</h1><p class="by">Slava Romanov</p><a class="rb-go" href="/2026/rhomb#prototype">Prototype ↗</a></div><div class="actions">
 <button class="icon" data-icon="about" id="info" title="About and controls" aria-label="About and controls"></button>
 <button class="icon" data-icon="tune" id="tune" title="Edit the scene" aria-label="Edit the scene"></button>
 <button class="icon" data-icon="expand" id="fs" title="Full screen" aria-label="Full screen"></button>
