@@ -51,13 +51,15 @@ input[type=range]{width:100%;height:20px;accent-color:#9cdfcf;margin:6px 0 11px;
 #choose{position:absolute;right:var(--inset);bottom:calc(max(env(safe-area-inset-bottom),var(--inset)) + 70px);pointer-events:auto}
 #choose select{border-radius:24px;padding:0 32px 0 15px;background:#091320b8;font-size:.88rem;min-height:42px}
 #choose option{background:#122030}
-#tracking,#windInfluence{width:20px;height:20px;accent-color:#9cdfcf}
+dialog input[type=checkbox]{width:20px;height:20px;accent-color:#9cdfcf}
 #sense .row{margin-bottom:8px}#readout{min-height:24px;margin-top:8px}dialog a{color:#ace6dc}
 @media(min-width:950px){body.editing #choose{display:none}}
 @media(max-width:980px){#hint{width:130px;font-size:.8rem}}
 @media(max-width:740px){#choose{bottom:max(90px,calc(env(safe-area-inset-bottom) + 70px))}}
 @media(max-width:410px){#walk svg,#orbit svg{display:none}.group button{font-size:.8rem}.icon{width:39px;min-height:39px}footer .actions{gap:4px}}
 @media(max-width:345px){#hide{display:none}}
+#detection{position:absolute;left:50%;top:max(20px,env(safe-area-inset-top));transform:translateX(-50%);white-space:nowrap;pointer-events:none;background:#071528cc;padding:8px 14px;border:1px solid var(--edge);border-radius:26px;font-size:.84rem;font-variant-numeric:tabular-nums;color:#cff7ec}
+@media(max-width:850px){#detection{top:calc(100px + env(safe-area-inset-top))}}
 </style></head>
 <body class="walking">
 <canvas id="scene" aria-label="Five moving eyes on suspended LED frames in a winter grove. Drag to look, use WASD to walk."></canvas>
@@ -67,6 +69,7 @@ input[type=range]{width:100%;height:20px;accent-color:#9cdfcf;margin:6px 0 11px;
 <button class="icon" data-icon="tune" id="tune" title="Edit the scene" aria-label="Edit the scene"></button>
 <button class="icon" data-icon="expand" id="fs" title="Full screen" aria-label="Full screen"></button>
 </div></header>
+<div id="detection" class="chrome" hidden></div>
 <div id="pad" class="chrome"><div id="knob"></div></div>
 <div class="chrome sel" id="choose"><select aria-label="Light sequence" id="quick"><option value="cycle">Full cycle</option><option value="eyes">Eyes</option><option value="blitz">Blitz</option><option value="rings">Rings</option><option value="wave">Wave</option><option value="orb">Orb</option></select><span data-icon="down"></span></div>
 <footer class="chrome">
@@ -84,6 +87,9 @@ input[type=range]{width:100%;height:20px;accent-color:#9cdfcf;margin:6px 0 11px;
 <p class="small">This study simulates wind and sensing. The five 90 cm frames contain 4,500 virtual pixels. The tree and landscape are imagined. Tracking uses your position in the scene. The study has no access to your camera.</p><p><a href="https://www.slavaromanov.art/2026/rhomb">Project page ↗</a></p>
 <button id="go">Resume viewing</button></dialog>
 <dialog id="editor"><div class="dialogTop"><h2>Scene</h2><button class="icon close" data-icon="close" aria-label="Close"></button></div>
+<section style="margin-bottom:0"><div class="row"><label for="invertMouse">Invert mouse</label><input id="invertMouse" type="checkbox" checked></div>
+<div class="row" style="margin-top:10px"><label for="showDetection">Show detection</label><input id="showDetection" type="checkbox"></div>
+<p class="small">Choose Eyes, then walk towards the trunk. Zooming changes the view without moving you closer.</p></section>
 <section><div class="row"><label for="mode">Animation</label><div class="sel"><select id="mode"><option value="cycle">Full cycle</option><option value="eyes">Eyes</option><option value="rings">Growth rings</option><option value="wave">Light wave</option><option value="orb">Orb</option><option value="blitz">Blitz</option><option value="dormant">Dormant</option><option value="awakening">Awakening</option></select><span data-icon="down"></span></div></div>
 <div style="height:16px"></div><div id="all"></div></section>
 <section id="sense"><strong>Perception</strong><p id="readout" class="small"></p>
@@ -106,7 +112,7 @@ const GEO={"frames":[{"x":-0.7412,"y":3.0684,"z":0.686,"yaw":-32.0},{"x":-1.3668
 const {sin,cos,hypot,PI,exp,abs,max,min,sqrt,atan2}=Math, rad=PI/180, tau=2*PI;
 const modes=['cycle','eyes','blitz','rings','wave','orb','dormant','awakening'];
 const cfg0={wind:14,light:1.04,mode:'cycle',fog:.73,tracking:true,behavior:'observer',
- radius:6,delay:.32,attention:8,memory:2.4,windInfluence:true,frames:GEO.frames.map(f=>({...f,fov:125}))};
+ radius:6,delay:.32,attention:8,memory:2.4,windInfluence:true,invertMouse:true,frames:GEO.frames.map(f=>({...f,fov:125}))};
 function perceive(){
  let last=null,states=cfg.frames.map(()=>({since:null,lost:-100,gx:0,gy:0,weight:0,open:1,tx:0,ty:0,seen:false}));
  return (t,cam)=>{
@@ -433,7 +439,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>moving.delete(e.code));
 view.onpointerdown=e=>{if(drag)return;if(orbit)auto(false);document.activeElement?.blur();view.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY}};
-view.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;freeLook=true;let scale=1.6/min(view.clientWidth,view.clientHeight)/cam.zoom;
+view.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;freeLook=true;let scale=(cfg.invertMouse&&e.pointerType==='mouse'?-1:1)*1.6/min(view.clientWidth,view.clientHeight)/cam.zoom;
  cam.yaw-=(e.clientX-drag.x)*scale;cam.pitch=clamp(cam.pitch+(e.clientY-drag.y)*scale,-.64,1.29);drag.x=e.clientX;drag.y=e.clientY};
 view.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
 view.onwheel=e=>{e.preventDefault();if(orbit)auto(false);freeLook=true;cam.zoom=clamp(cam.zoom*exp(-e.deltaY*.001),.59,2.1)};
@@ -465,14 +471,14 @@ function sync(){
  $('quick').value=cfg.mode;
  if(!$('quick').value){let opt=document.createElement('option');opt.value=cfg.mode;opt.textContent=cfg.mode==='dormant'?'Dormant':'Awakening';$('quick').appendChild(opt);$('quick').value=cfg.mode}
  $('behavior').value=cfg.behavior;
- for(let k of ['tracking','windInfluence'])$(k).checked=cfg[k];
+ for(let k of ['tracking','windInfluence','invertMouse'])$(k).checked=cfg[k];
  options.forEach(([key,name,a,b,step,suffix],i)=>{let v=((i<3||i>=8)?cfg:cfg.frames[selected])[key];$('f'+key).value=v;$('v'+key).textContent=v+suffix})
 }
 $('quick').onchange=$('mode').onchange=e=>{cfg.mode=e.target.value;sync();e.target.blur?.()};
 $('behavior').onchange=e=>cfg.behavior=e.target.value;
-for(let k of ['tracking','windInfluence'])$(k).onchange=e=>cfg[k]=e.target.checked;
+for(let k of ['tracking','windInfluence','invertMouse'])$(k).onchange=e=>cfg[k]=e.target.checked;
 $('pose').onclick=()=>download('Rhomb-pose.json',JSON.stringify({time:clock,viewer:{...cam,y:1.62},layout:cfg,frames:draw.poses?.map((p,i)=>({panel:i+1,...p,yawDegrees:p.ang/rad}))},null,2),'application/json');
-$('defaults').onclick=()=>{cfg=JSON.parse(JSON.stringify(cfg0));sync();$('status').textContent='Initial scene restored.'};
+$('defaults').onclick=()=>{$('showDetection').checked=false;cfg=JSON.parse(JSON.stringify(cfg0));sync();$('status').textContent='Initial scene restored.'};
 function download(name,data,type){
  let a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
@@ -489,7 +495,7 @@ function apply(data){
  if(!modes.includes(data.mode)||!Array.isArray(data.frames)||data.frames.length!==5)throw Error();
  fresh.mode=data.mode;
  if(['observer','autonomous','collective'].includes(data.behavior))fresh.behavior=data.behavior;
- for(let k of ['tracking','windInfluence'])if(typeof data[k]==='boolean')fresh[k]=data[k];
+ for(let k of ['tracking','windInfluence','invertMouse'])if(typeof data[k]==='boolean')fresh[k]=data[k];
  for(let j=0;j<5;j++)options.forEach(([key,name,a,b],i)=>{
   let v=((i<3||i>=8)?data:data.frames[j])[key];
   if(v===undefined&&i>=7)return;
@@ -535,7 +541,14 @@ function step(dt){
 }
 function tick(now){
  let elapsed=now-last;if(elapsed>=1000/32){last=now;step(min(elapsed*.001,.1));draw(clock,cam);
- if($('editor').open){let p=draw.poses[selected];$('readout').textContent=hypot(cam.x,cam.z).toFixed(1)+' m from trunk   ·   R'+(selected+1)+'   ·   '+p.state}
+ let overlay=$('detection'),show=$('showDetection').checked;
+ overlay.hidden=!show;
+ if(show||$('editor').open){
+  let d=hypot(cam.x,cam.z),count=draw.poses.filter(p=>p.visible).length;
+  let info=d.toFixed(1)+' m   ·   '+(!cfg.tracking||cfg.behavior==='autonomous'?'Tracking off':d>cfg.radius?'Outside range':count+' / 5 see you');
+  if(show)overlay.textContent=info;
+  if($('editor').open)$('readout').textContent=info+'   ·   R'+(selected+1)+'   ·   '+draw.poses[selected].state
+ }
  }
  requestAnimationFrame(tick)
 }
